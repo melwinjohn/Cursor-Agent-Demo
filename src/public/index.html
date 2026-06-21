@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AWS Codespace Sharing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#FF9900"/>
+          <path d="M8 20l4-8 4 4 4-6 4 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span>AWS Codespace Sharing</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Create Environment -->
+      <section class="card" id="create-section">
+        <h2>Create Environment</h2>
+        <p class="subtitle">Spin up an AWS Cloud9 development environment in minutes.</p>
+
+        <form id="create-form">
+          <div class="field">
+            <label for="env-name">Environment Name <span class="required">*</span></label>
+            <input type="text" id="env-name" placeholder="my-dev-env" required />
+          </div>
+          <div class="field">
+            <label for="env-desc">Description</label>
+            <input type="text" id="env-desc" placeholder="Optional description" />
+          </div>
+          <div class="field">
+            <label for="instance-type">Instance Type</label>
+            <select id="instance-type">
+              <option value="t3.small">t3.small (2 vCPU, 2 GB) — Default</option>
+              <option value="t3.medium">t3.medium (2 vCPU, 4 GB)</option>
+              <option value="m5.large">m5.large (2 vCPU, 8 GB)</option>
+              <option value="m5.xlarge">m5.xlarge (4 vCPU, 16 GB)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="owner-arn">Owner ARN <span class="hint">(leave blank to use caller's identity)</span></label>
+            <input type="text" id="owner-arn" placeholder="arn:aws:iam::123456789012:user/you" />
+          </div>
+
+          <button type="submit" class="btn primary" id="create-btn">
+            <span class="btn-text">Create Environment</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </form>
+
+        <div id="create-result" class="result hidden"></div>
+      </section>
+
+      <!-- Share Environment -->
+      <section class="card" id="share-section">
+        <h2>Share Environment</h2>
+        <p class="subtitle">Invite someone to your Cloud9 environment using their AWS IAM ARN.</p>
+
+        <form id="share-form">
+          <div class="field">
+            <label for="share-env-id">Environment ID <span class="required">*</span></label>
+            <input type="text" id="share-env-id" placeholder="abc123def456..." required />
+          </div>
+          <div class="field">
+            <label for="user-arn">Recipient's User ARN <span class="required">*</span></label>
+            <input type="text" id="user-arn" placeholder="arn:aws:iam::123456789012:user/alice" required />
+          </div>
+          <div class="field">
+            <label for="permissions">Permissions</label>
+            <select id="permissions">
+              <option value="read-write">Read-Write (can edit files and run code)</option>
+              <option value="read-only">Read-Only (can view but not edit)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn primary" id="share-btn">
+            <span class="btn-text">Share Environment</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </form>
+
+        <div id="share-result" class="result hidden"></div>
+      </section>
+
+      <!-- List Environments -->
+      <section class="card" id="list-section">
+        <h2>Your Environments</h2>
+        <p class="subtitle">View all Cloud9 environments in your AWS account.</p>
+
+        <button class="btn secondary" id="refresh-btn">Refresh List</button>
+
+        <div id="env-list" class="env-list">
+          <p class="empty-state">Click "Refresh List" to load your environments.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Environments auto-stop after 30 minutes of inactivity. AWS charges apply for running instances.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
